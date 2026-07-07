@@ -1,2 +1,1 @@
-# eotc
 # Tms_Core
