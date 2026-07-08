@@ -1,5 +1,4 @@
-﻿using TmsCore.Models;
-
+﻿//using TmsCore.Models;
 
 var enrollment = new EnrollmentRecord("STU-001", "CS-401", DateTime.UtcNow);
 Console.WriteLine(enrollment);
@@ -48,4 +47,11 @@ Console.WriteLine($"Courses: {enrollmentCount}");
 Console.WriteLine($"Grant: {grantAmount:F2}");
 Console.WriteLine($"Enrolled: {enrolledAt:yyyy-MM-dd}");
 Console.WriteLine($"Campus: {campusRegion ?? "Not assigned"}");
+
+public class Enrollment
+{
+    public string StudentId { get; set; } = string.Empty;
+    public string CourseCode { get; set; } = string.Empty;
+    public DateTime ProcessedAt { get; set; }
+}
 
