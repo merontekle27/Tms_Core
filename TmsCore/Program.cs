@@ -48,6 +48,48 @@ Console.WriteLine($"Grant: {grantAmount:F2}");
 Console.WriteLine($"Enrolled: {enrolledAt:yyyy-MM-dd}");
 Console.WriteLine($"Campus: {campusRegion ?? "Not assigned"}");
 
+
+var course = new Course{ Code = "CS-401", Title = "Advanced C#", Capacity = 30 };
+Console.WriteLine($"Course: {course.Title} (Capacity: {course.Capacity})");
+// Invalid capacity — should throw
+try
+{
+    course.Capacity =-5;
+}
+
+catch (ArgumentOutOfRangeException ex)
+{
+Console.WriteLine($"Caught: {ex.Message}");
+}
+// Invalid title — should throw
+try
+{
+    course.Title = "";
+}
+
+catch (ArgumentException ex)
+{
+Console.WriteLine($"Caught: {ex.Message}");
+};
+
+var s = new Student { Id = "S1", Name = "Abeba", Age = 20, GPA = 3.8m };
+Console.WriteLine($"Student: {s.Name}, GPA: {s.GPA}");
+
+void PrintGradeReport(IEnumerable<IGradable> assessments)
+{
+Console.WriteLine("--- Grade Report---");
+foreach (var item in assessments)
+{
+Console.WriteLine($"{item.Title}: {item.CalculateGrade():F2}%");
+}
+}
+// Test it — one array holds two completely different types
+IGradable[] cohortAssessments = [
+new Quiz { Title = "C# Basics", CorrectAnswers = 18, TotalQuestions = 20 },
+new LabAssignment { Title = "Registration API", FunctionalityScore = 90m, CodeQualityScore = 85m}
+];
+PrintGradeReport(cohortAssessments);
+
 public class Enrollment
 {
     public string StudentId { get; set; } = string.Empty;
