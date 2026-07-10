@@ -22,3 +22,8 @@ Thumbs.db
 
 # Logs
 *.log
+
+# tms-client
+tms-client/node_modules/
+tms-client/dist/
+tms-client/*.log
