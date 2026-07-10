@@ -1,5 +1,5 @@
 ﻿//using TmsCore.Models;
-
+using System.Diagnostics;
 var enrollment = new EnrollmentRecord("STU-001", "CS-401", DateTime.UtcNow);
 Console.WriteLine(enrollment);
 // Try to mutate it — uncomment this line and see the compiler error:
@@ -72,8 +72,8 @@ catch (ArgumentException ex)
 Console.WriteLine($"Caught: {ex.Message}");
 };
 
-var s = new Student { Id = "S1", Name = "Abeba", Age = 20, GPA = 3.8m };
-Console.WriteLine($"Student: {s.Name}, GPA: {s.GPA}");
+var studentProfile = new Student { Id = "S1", Name = "Abeba", Age = 20, GPA = 3.8m };
+Console.WriteLine($"Student: {studentProfile.Name}, GPA: {studentProfile.GPA}");
 
 void PrintGradeReport(IEnumerable<IGradable> assessments)
 {
@@ -89,6 +89,7 @@ new Quiz { Title = "C# Basics", CorrectAnswers = 18, TotalQuestions = 20 },
 new LabAssignment { Title = "Registration API", FunctionalityScore = 90m, CodeQualityScore = 85m}
 ];
 PrintGradeReport(cohortAssessments);
+
 
 public class Enrollment
 {
